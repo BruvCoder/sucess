@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screenshot Pro — Purchase Successful</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+    }
+    .icon { font-size: 48px; margin-bottom: 16px; }
+    h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+    .subtitle { color: #888; font-size: 14px; margin-bottom: 32px; }
+    .key-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+    .key-box {
+      background: #000;
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-family: "SF Mono", "Fira Code", monospace;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #ff5722;
+      word-break: break-all;
+      margin-bottom: 12px;
+    }
+    .copy-btn {
+      width: 100%;
+      padding: 14px;
+      background: #ff5722;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-bottom: 24px;
+    }
+    .copy-btn:hover { background: #e64a19; }
+    .copy-btn.copied { background: #2e7d32; }
+    .steps {
+      background: #111;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: left;
+    }
+    .steps-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #666;
+      margin-bottom: 14px;
+    }
+    .step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: #aaa;
+    }
+    .step:last-child { margin-bottom: 0; }
+    .step-num {
+      background: #ff5722;
+      color: white;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .no-key {
+      color: #ff5722;
+      background: rgba(255,87,34,0.1);
+      border: 1px solid rgba(255,87,34,0.3);
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">🎉</div>
+    <h1>You're all set!</h1>
+    <p class="subtitle">Your Screenshot Pro license key is ready.</p>
+
+    <div id="key-section">
+      <div class="key-label">Your License Key</div>
+      <div class="key-box" id="key-display">Loading...</div>
+      <button class="copy-btn" id="copy-btn" onclick="copyKey()">Copy Key</button>
+    </div>
+
+    <div class="steps">
+      <div class="steps-title">How to activate</div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <span>Open the Screenshot Pro extension and take a screenshot</span>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <span>Click <b style="color:white">Get Pro</b> on any Pro feature, or find the modal</span>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <span>Paste your key into <b style="color:white">"Already have a license key?"</b> and click Verify</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const licenseKey = params.get('license_key');
+
+    if (licenseKey) {
+      document.getElementById('key-display').textContent = licenseKey;
+    } else {
+      document.getElementById('key-section').innerHTML = `
+        <div class="no-key">
+          No license key found in this URL. Please check your email — 
+          your key was sent to the address you used at checkout.
+        </div>
+      `;
+    }
+
+    function copyKey() {
+      const key = document.getElementById('key-display').textContent;
+      navigator.clipboard.writeText(key).then(() => {
+        const btn = document.getElementById('copy-btn');
+        btn.textContent = '✓ Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = 'Copy Key';
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
